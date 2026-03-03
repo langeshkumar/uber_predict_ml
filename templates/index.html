@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uber Predict</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #121212;
+            /* Deep dark background */
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card.dark-card {
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        /* Custom styling for dark inputs */
+        .form-control {
+            background-color: #2b2b2b;
+            border: 1px solid #444;
+            color: #fff;
+        }
+
+        .form-control:focus {
+            background-color: #333;
+            border-color: #0d6efd;
+            color: #fff;
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #adb5bd;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container d-flex justify-content-center">
+        <div class="card dark-card p-5 m-5">
+            <h2 class="mb-4 text-center">Number Of Weekly Riders</h2>
+            <hr class="mb-4" style="border-color: #444;">
+
+            <form action="/predict" method="POST">
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label for="Priceperweek" class="form-label">Price per Week</label>
+                        <input type="number" class="form-control" id="Priceperweek" name="Priceperweek"
+                            placeholder="Enter amount">
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label for="Population" class="form-label">Population</label>
+                        <input type="number" class="form-control" id="Population" name="Population"
+                            placeholder="Enter count">
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label for="Monthlyincome" class="form-label">Monthly Income</label>
+                        <input type="number" class="form-control" id="Monthlyincome" name="Monthlyincome"
+                            placeholder="Enter income">
+                    </div>
+
+                    <div class="col-12 mb-4">
+                        <label for="Averageparkingpermonth" class="form-label">Average Parking per Month</label>
+                        <input type="number" class="form-control" id="Averageparkingpermonth"
+                            name="Averageparkingpermonth" placeholder="Enter frequency">
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-2">
+                    <button type="submit" class="btn btn-primary btn-md px-5">Predict</button>
+                </div>
+            </form>
+            <div class="d-flex justify-content-center mt-2">
+                {{ final_predict }}
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
